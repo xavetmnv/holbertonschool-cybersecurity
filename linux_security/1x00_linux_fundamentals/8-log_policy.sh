@@ -22,7 +22,7 @@ fi
 mkdir -p "$log_directory"
 chgrp "$group" "$log_directory"
 chown root:$2 "$1"
-chmod 2750 "$log_directory"
+chmod 2750 "$1"
 
 policy=/etc/logrotate.d/app
 temporary_policy=$(mktemp /etc/logrotate.d/.app.XXXXXX)
