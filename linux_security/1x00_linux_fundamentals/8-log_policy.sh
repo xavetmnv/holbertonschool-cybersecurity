@@ -11,6 +11,11 @@ if [ "$#" -ne 2 ]; then
   exit 1
 fi
 
+if [[ ! "$1" =~ ^/[A-Za-z0-9._/-]+$ ]]; then
+  echo "Log directory must be an absolute path without whitespace or glob characters." >&2
+  exit 1
+fi
+
 log_directory=$1
 group=$2
 
@@ -22,7 +27,7 @@ fi
 mkdir -p "$log_directory"
 chgrp "$group" "$log_directory"
 chown root:$2 "$1"
-chmod 2750 "$1"
+chmod 2750 $1
 
 policy=/etc/logrotate.d/app
 temporary_policy=$(mktemp /etc/logrotate.d/.app.XXXXXX)
