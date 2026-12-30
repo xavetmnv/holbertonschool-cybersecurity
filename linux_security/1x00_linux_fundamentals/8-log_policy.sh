@@ -40,7 +40,7 @@ $log_directory/*.log {
     missingok
     notifempty
     compress
-    create 0640 root $group
+    create 0640 root $2
 }
 EOF
 
