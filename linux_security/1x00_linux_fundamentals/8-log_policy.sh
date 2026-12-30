@@ -21,6 +21,7 @@ fi
 
 mkdir -p "$log_directory"
 chgrp "$group" "$log_directory"
+chown root:$2 "$1"
 chmod 2750 "$log_directory"
 
 policy=/etc/logrotate.d/app
